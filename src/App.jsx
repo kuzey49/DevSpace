@@ -36,7 +36,7 @@ function App() {
           <Header onLoginClick={() => openModal('login')} currentUser={currentUser} />
           <main className="main-content">
             <Routes>
-              <Route path="/" element={<Dashboard />} />
+              <Route path="/" element={<Dashboard currentUser={currentUser} />} />
               <Route path="/pro-detail/:id" element={<ProDetail currentUser={currentUser} />} />
               <Route path="/rankings" element={<Rankings />} />
               <Route path="/my-projects" element={<MyProjects />} />

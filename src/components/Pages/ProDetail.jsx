@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { API_URL } from '../../config';
 
 const ProDetail = ({ currentUser }) => {
   const navigate = useNavigate();
@@ -9,17 +10,37 @@ const ProDetail = ({ currentUser }) => {
   const [status, setStatus] = useState(incomingProject?.status || 'Under Review');
   const [notification, setNotification] = useState('');
 
-  const handleAction = (newStatus) => {
-    setStatus(newStatus);
-    setNotification(`Action: Project marked as ${newStatus}!`);
-    setTimeout(() => {
-      navigate('/my-projects', {
-        state: {
-          projectStatus: newStatus,
+  const handleAction = async (newStatus) => {
+    if (!incomingProject) return;
+    
+    // For Deleted status, you might want to call DELETE endpoint instead,
+    // but updating status to 'Deleted' works too. Let's stick to update for now.
+    
+    try {
+      const response = await fetch(`${API_URL}/projects/${incomingProject._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: newStatus,
           actionBy: currentUser?.name || 'Admin'
-        }
+        })
       });
-    }, 1500);
+      
+      if (response.ok) {
+        setStatus(newStatus);
+        setNotification(`Action: Project marked as ${newStatus}!`);
+        setTimeout(() => {
+          navigate('/my-projects', {
+            state: {
+              projectStatus: newStatus,
+              actionBy: currentUser?.name || 'Admin'
+            }
+          });
+        }, 1500);
+      }
+    } catch (error) {
+      setNotification('Error updating project status');
+    }
   };
 
   return (
@@ -39,7 +60,7 @@ const ProDetail = ({ currentUser }) => {
         )}
         <div className="main-panel">
           <div className="panel-header">
-            <h2>PROJECT DETAIL VIEW (Entry #{incomingProject?.id || 452})</h2>
+            <h2>PROJECT DETAIL VIEW (Entry #{incomingProject?._id?.slice(-5) || '452'})</h2>
           </div>
 
           <div className="form-group">

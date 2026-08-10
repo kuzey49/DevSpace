@@ -2,11 +2,11 @@ import React from 'react';
 import ProjectSubmissionForm from '../Dashboard/ProjectSubmissionForm';
 import './Dashboard.css';
 
-const Dashboard = () => {
+const Dashboard = ({ currentUser }) => {
   return (
     <div className="dashboard-layout">
       <div className="center-column">
-        <ProjectSubmissionForm />
+        <ProjectSubmissionForm currentUser={currentUser} />
       </div>
       
       <div className="right-sidebar">

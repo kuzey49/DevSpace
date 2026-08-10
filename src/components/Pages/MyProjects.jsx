@@ -1,59 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ExternalLink, Clock, CheckCircle, XCircle, RefreshCw, Trash2, ChevronRight } from 'lucide-react';
-
-const mockProjects = [
-  {
-    id: 1,
-    title: 'Space Moderation Bot',
-    type: 'bot',
-    description: 'A fully functional space-themed moderation bot for large communities.',
-    status: 'Approved',
-    actionBy: 'Synth (Admin)',
-    date: '2026-08-10',
-    link: '123456789012345678',
-  },
-  {
-    id: 2,
-    title: 'Dev Portfolio Website',
-    type: 'web',
-    description: 'Personal portfolio website showcasing web development projects.',
-    status: 'Denied',
-    actionBy: 'Mert (Admin)',
-    date: '2026-08-09',
-    link: 'https://devportfolio.xyz',
-  },
-  {
-    id: 3,
-    title: 'Ticket System Bot',
-    type: 'bot',
-    description: 'Advanced Discord ticket system bot with category management.',
-    status: 'Revision Requested',
-    actionBy: 'Lexus (Mod)',
-    date: '2026-08-08',
-    link: '987654321098765432',
-  },
-  {
-    id: 4,
-    title: 'Landing Page Clone',
-    type: 'web',
-    description: 'A pixel-perfect landing page clone for a SaaS product.',
-    status: 'Deleted',
-    actionBy: 'Synth (Admin)',
-    date: '2026-08-07',
-    link: 'https://landingclone.xyz',
-  },
-  {
-    id: 5,
-    title: 'Music Bot v2',
-    type: 'bot',
-    description: 'High quality music bot with playlist and queue management.',
-    status: 'Under Review',
-    actionBy: null,
-    date: '2026-08-10',
-    link: '112233445566778899',
-  },
-];
+import { API_URL } from '../../config';
 
 const statusConfig = {
   Approved:          { icon: <CheckCircle size={16}/>,  color: 'var(--status-approved)', bg: 'rgba(0,255,163,0.08)',  label: 'Approved by'   },
@@ -65,6 +13,24 @@ const statusConfig = {
 
 const MyProjects = () => {
   const navigate = useNavigate();
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Current user'ı App'ten prop olarak almıyoruz, normalde global stateten gelir.
+    // Şimdilik test için API'den hepsini çekelim (admin gibi). 
+    // Daha sonra role göre sınırlandırılabiliriz.
+    fetch(`${API_URL}/projects`)
+      .then(res => res.json())
+      .then(data => {
+        setProjects(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <div className="main-panel">
@@ -74,12 +40,15 @@ const MyProjects = () => {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
-        {mockProjects.map((project) => {
-          const cfg = statusConfig[project.status];
+        {loading ? <p style={{color: 'var(--text-muted)'}}>Yükleniyor...</p> : 
+         projects.length === 0 ? <p style={{color: 'var(--text-muted)'}}>Henüz proje bulunmuyor.</p> :
+         projects.map((project) => {
+          const cfg = statusConfig[project.status] || statusConfig['Under Review'];
+          const formattedDate = new Date(project.createdAt).toLocaleDateString();
           return (
             <div
-              key={project.id}
-              onClick={() => navigate(`/pro-detail/${project.id}`, { state: { project } })}
+              key={project._id}
+              onClick={() => navigate(`/pro-detail/${project._id}`, { state: { project } })}
               style={{
                 padding: '1.25rem 1.5rem',
                 background: cfg.bg,
@@ -127,7 +96,7 @@ const MyProjects = () => {
                     {cfg.label}: <strong style={{ color: cfg.color }}>{project.actionBy}</strong>
                   </span>
                 )}
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{project.date}</span>
+                <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{formattedDate}</span>
               </div>
 
               <ChevronRight size={18} color="var(--text-muted)" />

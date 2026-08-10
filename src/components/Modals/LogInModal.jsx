@@ -1,25 +1,33 @@
 import React, { useState } from 'react';
 import { X, Cpu } from 'lucide-react';
 
-const usersDB = [
-  { username: 'synth', password: 'SjbHkV678.KJbgJG57!', role: 'admin', name: 'Synth (Admin)' },
-  { username: 'mert', password: 'GFhbsvBt.vGb238704!xs', role: 'admin', name: 'Mert (Admin)' },
-  { username: 'lexus', password: 'bhJkLHhKL.23kbF!', role: 'moderator', name: 'Lexus (Mod)' }
-];
+import { API_URL } from '../../config';
 
 const LogInModal = ({ onClose, onLogin }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const user = usersDB.find(u => u.username === username && u.password === password);
-    if (user) {
-      setError('');
-      onLogin(user);
-    } else {
-      setError('Invalid username or password!');
+    try {
+      const response = await fetch(`${API_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await response.json();
+      
+      if (data.success) {
+        setError('');
+        // Map backend user to frontend expectations
+        const mappedUser = { ...data.user, name: `${data.user.username} (${data.user.role})` };
+        onLogin(mappedUser);
+      } else {
+        setError(data.message || 'Invalid username or password!');
+      }
+    } catch (err) {
+      setError('Connection error. Is backend running?');
     }
   };
 

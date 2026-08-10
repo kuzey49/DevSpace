@@ -1,15 +1,46 @@
 import React, { useState, useRef } from 'react';
 import { UploadCloud, FileType } from 'lucide-react';
+import { API_URL } from '../../config';
 
-const ProjectSubmissionForm = () => {
+const ProjectSubmissionForm = ({ currentUser }) => {
   const [submissionType, setSubmissionType] = useState('web'); // 'web' or 'bot'
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [title, setTitle] = useState('');
+  const [link, setLink] = useState('');
+  const [description, setDescription] = useState('');
   const fileInputRef = useRef(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 4000);
+    if (!currentUser) return alert('Lütfen önce giriş yapın!');
+
+    const projectData = {
+      title,
+      type: submissionType,
+      link,
+      description,
+      price: 50, // Sabit fiyat şimdilik
+      submittedBy: currentUser.id
+    };
+
+    try {
+      const response = await fetch(`${API_URL}/projects`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(projectData)
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        setIsSubmitted(true);
+        setTitle('');
+        setLink('');
+        setDescription('');
+        setTimeout(() => setIsSubmitted(false), 4000);
+      }
+    } catch (err) {
+      alert('Projeyi gönderirken bir hata oluştu.');
+    }
   };
 
   const handleUploadClick = () => {
@@ -60,24 +91,24 @@ const ProjectSubmissionForm = () => {
       <form className="submission-form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label>Project Title</label>
-          <input type="text" placeholder="Project Title" required />
+          <input type="text" placeholder="Project Title" value={title} onChange={(e) => setTitle(e.target.value)} required />
         </div>
         
         {submissionType === 'web' ? (
           <div className="form-group">
             <label>Website Link (URL)</label>
-            <input type="url" placeholder="https://site.link (URL)" required />
+            <input type="url" placeholder="https://site.link (URL)" value={link} onChange={(e) => setLink(e.target.value)} required />
           </div>
         ) : (
           <div className="form-group">
             <label>Discord Bot Client ID</label>
-            <input type="text" placeholder="Discord Bot Client ID" required />
+            <input type="text" placeholder="Discord Bot Client ID" value={link} onChange={(e) => setLink(e.target.value)} required />
           </div>
         )}
         
         <div className="form-group">
           <label>Project Description (Detailed Contents)</label>
-          <textarea rows="4" placeholder="Detailed project description..." required></textarea>
+          <textarea rows="4" placeholder="Detailed project description..." value={description} onChange={(e) => setDescription(e.target.value)} required></textarea>
         </div>
         
         <div className="form-group">
