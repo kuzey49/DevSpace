@@ -1,0 +1,120 @@
+import React, { useState, useRef } from 'react';
+import { UploadCloud, FileType } from 'lucide-react';
+
+const ProjectSubmissionForm = () => {
+  const [submissionType, setSubmissionType] = useState('web'); // 'web' or 'bot'
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setIsSubmitted(true);
+    setTimeout(() => setIsSubmitted(false), 4000);
+  };
+
+  const handleUploadClick = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  return (
+    <div className="main-panel">
+      <div className="panel-header">
+        <h2>PROJECT SUBMISSION PORTAL</h2>
+        <p className="subtitle">SUBMIT YOUR WEB & BOT SOLUTIONS</p>
+      </div>
+      
+      {isSubmitted && (
+        <div style={{
+          background: 'var(--status-approved)', 
+          color: 'black', 
+          padding: '1rem', 
+          borderRadius: 'var(--border-radius-sm)',
+          marginBottom: '1rem',
+          fontWeight: '600'
+        }}>
+          ✅ Success: Your {submissionType === 'web' ? 'Website' : 'Bot'} has been submitted for review! You can view its status in "My Projects".
+        </div>
+      )}
+
+      <div style={{display: 'flex', gap: '1rem', marginBottom: '2rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem'}}>
+        <button 
+          type="button" 
+          className={`submit-btn ${submissionType === 'web' ? 'glass' : ''}`} 
+          style={{background: submissionType === 'web' ? 'var(--accent-purple)' : 'transparent', border: submissionType === 'web' ? 'none' : '1px solid var(--border-color)'}}
+          onClick={() => setSubmissionType('web')}
+        >
+          Web Solution
+        </button>
+        <button 
+          type="button" 
+          className={`submit-btn ${submissionType === 'bot' ? 'glass' : ''}`}
+          style={{background: submissionType === 'bot' ? 'var(--accent-purple)' : 'transparent', border: submissionType === 'bot' ? 'none' : '1px solid var(--border-color)'}}
+          onClick={() => setSubmissionType('bot')}
+        >
+          Discord Bot
+        </button>
+      </div>
+
+      <form className="submission-form" onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label>Project Title</label>
+          <input type="text" placeholder="Project Title" required />
+        </div>
+        
+        {submissionType === 'web' ? (
+          <div className="form-group">
+            <label>Website Link (URL)</label>
+            <input type="url" placeholder="https://site.link (URL)" required />
+          </div>
+        ) : (
+          <div className="form-group">
+            <label>Discord Bot Client ID</label>
+            <input type="text" placeholder="Discord Bot Client ID" required />
+          </div>
+        )}
+        
+        <div className="form-group">
+          <label>Project Description (Detailed Contents)</label>
+          <textarea rows="4" placeholder="Detailed project description..." required></textarea>
+        </div>
+        
+        <div className="form-group">
+          <label>Visuals/Screenshots</label>
+          <p className="upload-hint">(Upload drag-and-drop area with a rocket and other visuals)</p>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            style={{display: 'none'}} 
+            multiple 
+            accept="image/*"
+            onChange={(e) => {
+              if (e.target.files.length > 0) {
+                alert(`${e.target.files.length} file(s) selected for test purposes.`);
+              }
+            }}
+          />
+          <div className="upload-area">
+            <div className="upload-box" onClick={handleUploadClick} style={{cursor: 'pointer'}}>
+              <FileType size={32} className="upload-icon" />
+              <span>Click to Browse</span>
+            </div>
+            <div className="upload-box" onClick={handleUploadClick} style={{cursor: 'pointer'}}>
+              <UploadCloud size={32} className="upload-icon" />
+              <span>Upload from device</span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="form-actions">
+          <button type="submit" className="submit-btn glass">
+            SUBMIT {submissionType === 'web' ? 'WEBSITE' : 'BOT'}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default ProjectSubmissionForm;

@@ -1,0 +1,5 @@
+/*
+  Render.com için SPA (Single Page Application) redirect kuralı.
+  Bu dosya olmadan React Router sayfa yenilemelerinde 404 verir.
+*/
+/*    /index.html   200

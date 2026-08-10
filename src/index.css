@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Deep Space Theme Colors */
+  --bg-dark: #0f1322;
+  --bg-panel: #161b2e;
+  --bg-panel-light: #1e2540;
+  --bg-input: #0b0e1a;
+  
+  --text-main: #e2e8f0;
+  --text-muted: #8b95a5;
+  --text-highlight: #ffffff;
+  
+  /* Accent Colors */
+  --accent-cyan: #00f0ff;
+  --accent-magenta: #ff00ea;
+  --accent-purple: #9d00ff;
+  --accent-orange: #ff7b00;
+  
+  /* Status Colors */
+  --status-pending: #ffb800;
+  --status-approved: #00ffa3;
+  --status-review: #8b95a5;
+  
+  /* Fonts */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  
+  /* UI Elements */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-focus: var(--accent-magenta);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-highlight);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+input, textarea {
+  font-family: var(--font-body);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(22, 27, 46, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+}
