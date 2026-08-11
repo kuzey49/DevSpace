@@ -17,7 +17,7 @@ const Sidebar = ({ currentUser, onAddAccountClick }) => {
           <span>DASHBOARD<br/><small>A.I. V.0</small></span>
         </NavLink>
         
-        <NavLink to="/pro-detail/new" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+        <NavLink to="/project-submissions" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
           <FileText size={20} />
           <span>PROJECT SUBMISSIONS</span>
         </NavLink>

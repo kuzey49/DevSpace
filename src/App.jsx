@@ -6,6 +6,7 @@ import Dashboard from './components/Pages/Dashboard';
 import ProDetail from './components/Pages/ProDetail';
 import Rankings from './components/Pages/Rankings';
 import MyProjects from './components/Pages/MyProjects';
+import ProjectSubmissions from './components/Pages/ProjectSubmissions';
 import LogInModal from './components/Modals/LogInModal';
 import AddAccountModal from './components/Modals/AddAccountModal';
 import './App.css';
@@ -39,7 +40,8 @@ function App() {
               <Route path="/" element={<Dashboard currentUser={currentUser} />} />
               <Route path="/pro-detail/:id" element={<ProDetail currentUser={currentUser} />} />
               <Route path="/rankings" element={<Rankings />} />
-              <Route path="/my-projects" element={<MyProjects />} />
+              <Route path="/project-submissions" element={<ProjectSubmissions />} />
+              <Route path="/my-projects" element={<MyProjects currentUser={currentUser} />} />
             </Routes>
           </main>
         </div>

@@ -86,35 +86,35 @@ const ProDetail = ({ currentUser }) => {
             </div>
           </div>
         </div>
-      </div>
-      
-      <div className="right-sidebar">
-        <div className="side-panel">
-          <h3 className="panel-title">SUBMISSION STATUS</h3>
-          <div style={{display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem'}}>
-            <span style={{color: 'var(--status-pending)'}}>Pending</span>
-            <span style={{color: 'var(--status-approved)'}}>Approved</span>
-            <span style={{color: 'var(--status-review)'}}>Under Review</span>
-          </div>
-          <p style={{marginTop: '1.5rem', color: 'var(--text-muted)'}}>Progress: <span style={{color: status === 'Approved' ? 'var(--status-approved)' : status === 'Denied' ? '#ff4757' : 'var(--text-highlight)'}}>{status}</span></p>
-        </div>
         
-        {/* STAFF REVIEW PANEL */}
-        <div className="side-panel" style={{border: '1px solid var(--accent-orange)'}}>
-          <h3 className="panel-title" style={{color: 'var(--accent-orange)'}}>STAFF REVIEW PANEL</h3>
-          <p style={{fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem'}}>Accessible only with high authority</p>
-          
-          <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap'}}>
-            <button className="submit-btn" onClick={() => handleAction('Approved')} style={{padding: '0.5rem 1rem', background: 'var(--status-approved)', color: 'black', border: 'none'}}>APPROVE</button>
-            <button className="submit-btn" onClick={() => handleAction('Denied')} style={{padding: '0.5rem 1rem', background: '#ff4757', color: 'white', border: 'none'}}>DENY</button>
+        {/* Only show the review panel for admins and moderators */}
+        {(currentUser?.role === 'admin' || currentUser?.role === 'moderator') && (
+          <div className="right-sidebar">
+            <div className="side-panel">
+              <h3 className="panel-title">SUBMISSION STATUS</h3>
+              <ul className="status-list" style={{ marginTop: '1rem' }}>
+                <li style={{ padding: '0.8rem', background: 'var(--bg-dark)', borderRadius: 'var(--border-radius-sm)', border: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ color: 'var(--text-muted)' }}>Progress:</span>
+                  <span style={{ color: status === 'Approved' ? 'var(--status-approved)' : status === 'Denied' ? '#ff4757' : 'var(--text-main)', fontWeight: '700' }}>{status}</span>
+                </li>
+              </ul>
+            </div>
             
-            {currentUser?.role === 'admin' && (
-              <button className="submit-btn" onClick={() => handleAction('Deleted')} style={{padding: '0.5rem 1rem', background: '#800000', color: 'white', border: 'none'}}>DELETE PROJECT</button>
-            )}
-
-            <button className="submit-btn glass" onClick={() => handleAction('Revision Requested')} style={{padding: '0.5rem 1rem', width: '100%', marginTop: '0.5rem', border: '1px solid var(--text-muted)'}}>REQUEST REVISION</button>
+            <div className="side-panel review-panel">
+              <h3 className="panel-title">STAFF REVIEW PANEL</h3>
+              <p className="subtitle" style={{marginBottom: '1rem'}}>Accessible only with high authority</p>
+              
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                <button className="submit-btn" style={{ background: 'var(--status-approved)', color: 'black' }} onClick={() => handleAction('Approved')}>APPROVE</button>
+                <button className="submit-btn" style={{ background: '#ff4757' }} onClick={() => handleAction('Denied')}>DENY</button>
+              </div>
+              
+              <button className="submit-btn" style={{ background: '#800000', width: '100%', marginBottom: '1rem' }} onClick={() => handleAction('Deleted')}>DELETE PROJECT</button>
+              
+              <button className="submit-btn glass" style={{ border: '1px solid var(--border-color)', width: '100%' }} onClick={() => handleAction('Revision Requested')}>REQUEST REVISION</button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

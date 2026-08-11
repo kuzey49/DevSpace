@@ -11,16 +11,16 @@ const statusConfig = {
   'Under Review':    { icon: <Clock size={16}/>,        color: 'var(--status-review)',   bg: 'rgba(255,200,0,0.06)', label: null            },
 };
 
-const MyProjects = () => {
+const MyProjects = ({ currentUser }) => {
   const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Current user'ı App'ten prop olarak almıyoruz, normalde global stateten gelir.
-    // Şimdilik test için API'den hepsini çekelim (admin gibi). 
-    // Daha sonra role göre sınırlandırılabiliriz.
-    fetch(`${API_URL}/projects`)
+    if (!currentUser) return;
+    
+    // Fetch only the current user's projects if they are a developer
+    fetch(`${API_URL}/projects?userId=${currentUser.id}&role=${currentUser.role}`)
       .then(res => res.json())
       .then(data => {
         setProjects(data);
