@@ -8,6 +8,7 @@ import Rankings from './components/Pages/Rankings';
 import MyProjects from './components/Pages/MyProjects';
 import UserProfile from './components/Pages/UserProfile';
 import ProjectSubmissions from './components/Pages/ProjectSubmissions';
+import AdminAlerts from './components/Pages/AdminAlerts';
 import LogInModal from './components/Modals/LogInModal';
 import AddAccountModal from './components/Modals/AddAccountModal';
 import './App.css';
@@ -44,6 +45,7 @@ function App() {
               <Route path="/project-submissions" element={<ProjectSubmissions />} />
               <Route path="/my-projects" element={<MyProjects currentUser={currentUser} />} />
               <Route path="/profile" element={<UserProfile currentUser={currentUser} />} />
+              <Route path="/admin-alerts" element={<AdminAlerts currentUser={currentUser} />} />
             </Routes>
           </main>
         </div>

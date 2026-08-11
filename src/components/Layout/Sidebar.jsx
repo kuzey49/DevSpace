@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, FileText, FolderGit2, Trophy, User, LogOut, Cpu, UserPlus } from 'lucide-react';
+import { LayoutDashboard, FileText, FolderGit2, Trophy, User, LogOut, Cpu, UserPlus, ShieldAlert } from 'lucide-react';
 import './Sidebar.css';
 
 const Sidebar = ({ currentUser, onAddAccountClick }) => {
@@ -38,7 +38,12 @@ const Sidebar = ({ currentUser, onAddAccountClick }) => {
         </NavLink>
 
         {currentUser?.role === 'admin' && (
-          <div
+          <>
+            <NavLink to="/admin-alerts" className={({isActive}) => isActive ? "nav-item active" : "nav-item"} style={{ marginTop: '1rem', borderLeftColor: '#ff4757' }}>
+              <ShieldAlert size={20} color="#ff4757" />
+              <span style={{ color: '#ff4757' }}>LOGIN ALERTS</span>
+            </NavLink>
+            <div
             className="nav-item"
             onClick={onAddAccountClick}
             style={{ borderLeftColor: 'var(--accent-orange)', marginTop: '1rem', background: 'rgba(255, 123, 0, 0.05)', cursor: 'pointer' }}
@@ -46,6 +51,7 @@ const Sidebar = ({ currentUser, onAddAccountClick }) => {
             <UserPlus size={20} color="var(--accent-orange)" />
             <span style={{ color: 'var(--accent-orange)' }}>ADD ACCOUNT</span>
           </div>
+          </>
         )}
       </nav>
       
