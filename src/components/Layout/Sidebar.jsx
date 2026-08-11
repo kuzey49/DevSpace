@@ -32,10 +32,10 @@ const Sidebar = ({ currentUser, onAddAccountClick }) => {
           <span>RANKINGS</span>
         </NavLink>
         
-        <div className="nav-item">
+        <NavLink to="/profile" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
           <User size={20} />
           <span>USER PROFILE</span>
-        </div>
+        </NavLink>
 
         {currentUser?.role === 'admin' && (
           <div
